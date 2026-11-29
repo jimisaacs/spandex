@@ -4,7 +4,7 @@
 
 # Benchmark Analysis Results
 
-**Date**: 2026-11-22T07:46:31.537Z
+**Date**: 2026-11-29T08:30:45.169Z
 **Runs**: 5
 **Method**: Statistical analysis (mean ± stddev, CV%)
 
@@ -41,9 +41,9 @@
 
 | Implementation       | Wins | Win Rate | Avg Time (µs) |
 | -------------------- | ---- | -------- | ------------- |
-| mortonlinearscan     | 18   | 51%      | 141182.6      |
-| rstartree            | 17   | 49%      | 7049.3        |
-| lazypartitionedindex | 0    | 0%       | 2065324.0     |
+| mortonlinearscan     | 19   | 54%      | 172898.2      |
+| rstartree            | 16   | 46%      | 9404.5        |
+| lazypartitionedindex | 0    | 0%       | 2224806.8     |
 
 ### Margin of Victory
 
@@ -54,8 +54,8 @@ a scenario where the choice decided the outcome.
 
 | Implementation   | Wins | Decisive | Typical margin | Median | Tightest | Widest   |
 | ---------------- | ---- | -------- | -------------- | ------ | -------- | -------- |
-| mortonlinearscan | 18   | 17       | 2.76x          | 2.93x  | 1.07x    | 10.07x   |
-| rstartree        | 17   | 16       | 4.94x          | 1.82x  | 1.05x    | 2003.40x |
+| mortonlinearscan | 19   | 18       | 2.77x          | 2.91x  | 1.02x    | 10.67x   |
+| rstartree        | 16   | 16       | 5.06x          | 1.83x  | 1.12x    | 1827.59x |
 
 A win counts as decisive only when it meets both halves of the significance rule
 stated above. Its margin has to clear 10%, and the two 95% confidence
@@ -69,8 +69,7 @@ so one lopsided scenario cannot set the figure by itself.
 
 Too close to call, where the margin never reaches 1.10x:
 
-- read: sparse-sequential (n=50) + 100 queries — rstartree by 1.05x
-- write: large-ranges (n=500) — mortonlinearscan by 1.07x
+- read: sparse-sequential (n=50) + 100 queries — mortonlinearscan by 1.02x
 
 ### Cost of Choosing Wrong
 
@@ -81,9 +80,9 @@ else.
 
 | Implementation       | Losses | Typical | Median | Worst     |
 | -------------------- | ------ | ------- | ------ | --------- |
-| rstartree            | 18     | 2.76x   | 2.93x  | 10.07x    |
-| mortonlinearscan     | 17     | 4.94x   | 1.82x  | 2003.40x  |
-| lazypartitionedindex | 35     | 22.88x  | 13.49x | 34002.41x |
+| rstartree            | 19     | 2.77x   | 2.91x  | 10.67x    |
+| mortonlinearscan     | 16     | 5.06x   | 1.83x  | 1827.59x  |
+| lazypartitionedindex | 35     | 21.68x  | 12.69x | 25972.06x |
 
 Where only two implementations ever take first place, one's typical loss is the
 other's typical win by construction. The two tables above are then the same
@@ -94,19 +93,19 @@ implementation that never wins a scenario appears only in this second table.
 
 | Margin             | Scenarios |
 | ------------------ | --------- |
-| Under 1.10x, a tie | 2         |
+| Under 1.10x, a tie | 1         |
 | 1.10x to 1.50x     | 7         |
 | 1.50x to 3x        | 12        |
-| 3x to 10x          | 10        |
+| 3x to 10x          | 11        |
 | 10x and above      | 4         |
 
 ### Statistical Quality
 
-| Implementation       | Avg CV% | Max CV% | Status      |
-| -------------------- | ------- | ------- | ----------- |
-| lazypartitionedindex | 1.88    | 12.61   | ❌ Unstable |
-| mortonlinearscan     | 1.29    | 5.12    | ⚠️ Variable |
-| rstartree            | 1.04    | 2.33    | ✅ Stable   |
+| Implementation       | Avg CV% | Max CV% | Status    |
+| -------------------- | ------- | ------- | --------- |
+| lazypartitionedindex | 1.14    | 3.08    | ✅ Stable |
+| mortonlinearscan     | 1.01    | 3.25    | ✅ Stable |
+| rstartree            | 1.09    | 3.99    | ✅ Stable |
 
 ## Detailed Results
 
@@ -114,281 +113,281 @@ implementation that never wins a scenario appears only in this second table.
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 6733.1    | ±70.1   | 1.0 | (fastest) |
-| rstartree            | 14871.5   | ±119.2  | 0.8 | 2.21x     |
-| lazypartitionedindex | 87525.8   | ±1377.3 | 1.6 | 13.00x    |
+| mortonlinearscan ✓   | 8213.7    | ±128.4  | 1.6 | (fastest) |
+| rstartree            | 19810.6   | ±195.3  | 1.0 | 2.41x     |
+| lazypartitionedindex | 107644.4  | ±1063.2 | 1.0 | 13.11x    |
 
 ### mixed: large-sequential (n=1000) 80/20
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 11315.2   | ±80.2   | 0.7 | (fastest) |
-| mortonlinearscan     | 23276.0   | ±239.1  | 1.0 | 2.06x     |
-| lazypartitionedindex | 172128.8  | ±3285.8 | 1.9 | 15.21x    |
+| rstartree ✓          | 15062.5   | ±57.5   | 0.4 | (fastest) |
+| mortonlinearscan     | 26887.7   | ±220.0  | 0.8 | 1.79x     |
+| lazypartitionedindex | 215832.7  | ±2449.3 | 1.1 | 14.33x    |
 
 ### mixed: sparse-overlapping (n=40) 80/20
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 77.1      | ±1.2    | 1.5 | (fastest) |
-| rstartree            | 677.3     | ±7.1    | 1.0 | 8.78x     |
-| lazypartitionedindex | 1326.7    | ±23.4   | 1.8 | 17.20x    |
+| mortonlinearscan ✓   | 100.7     | ±1.0    | 1.0 | (fastest) |
+| rstartree            | 929.8     | ±10.3   | 1.1 | 9.24x     |
+| lazypartitionedindex | 1627.2    | ±18.0   | 1.1 | 16.17x    |
 
 ### mixed: sparse-sequential (n=50) 80/20
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 79.6      | ±0.7    | 0.9 | (fastest) |
-| rstartree            | 237.1     | ±2.0    | 0.8 | 2.98x     |
-| lazypartitionedindex | 779.1     | ±8.1    | 1.0 | 9.79x     |
+| mortonlinearscan ✓   | 98.7      | ±0.8    | 0.8 | (fastest) |
+| rstartree            | 318.3     | ±3.5    | 1.1 | 3.22x     |
+| lazypartitionedindex | 969.3     | ±8.6    | 0.9 | 9.82x     |
 
 ### query-only: large (n=5000, 10k queries)
 
-| Implementation       | Mean (µs)  | ±Stddev    | CV%  | Relative  |
-| -------------------- | ---------- | ---------- | ---- | --------- |
-| rstartree ✓          | 1760.3     | ±19.9      | 1.1  | (fastest) |
-| mortonlinearscan     | 3526646.0  | ±18121.8   | 0.5  | 2003.40x  |
-| lazypartitionedindex | 59855335.3 | ±7545581.2 | 12.6 | 34002.41x |
+| Implementation       | Mean (µs)  | ±Stddev    | CV% | Relative  |
+| -------------------- | ---------- | ---------- | --- | --------- |
+| rstartree ✓          | 2401.1     | ±16.4      | 0.7 | (fastest) |
+| mortonlinearscan     | 4388174.5  | ±25559.9   | 0.6 | 1827.59x  |
+| lazypartitionedindex | 62360692.3 | ±1921920.4 | 3.1 | 25972.06x |
 
 ### query-only: overlapping (n=1000, 10k queries)
 
 | Implementation       | Mean (µs) | ±Stddev  | CV% | Relative  |
 | -------------------- | --------- | -------- | --- | --------- |
-| rstartree ✓          | 9971.4    | ±83.5    | 0.8 | (fastest) |
-| mortonlinearscan     | 440789.2  | ±1996.4  | 0.5 | 44.21x    |
-| lazypartitionedindex | 3902224.9 | ±21557.1 | 0.6 | 391.34x   |
+| rstartree ✓          | 12134.1   | ±281.3   | 2.3 | (fastest) |
+| mortonlinearscan     | 510267.5  | ±4846.1  | 0.9 | 42.05x    |
+| lazypartitionedindex | 4707894.9 | ±38870.5 | 0.8 | 387.99x   |
 
 ### query-only: sequential (n=1000, 10k queries)
 
 | Implementation       | Mean (µs) | ±Stddev  | CV% | Relative  |
 | -------------------- | --------- | -------- | --- | --------- |
-| rstartree ✓          | 1911.0    | ±18.1    | 0.9 | (fastest) |
-| mortonlinearscan     | 367527.5  | ±4173.7  | 1.1 | 192.32x   |
-| lazypartitionedindex | 3242591.4 | ±23878.5 | 0.7 | 1696.77x  |
+| rstartree ✓          | 2579.4    | ±54.0    | 2.1 | (fastest) |
+| mortonlinearscan     | 422123.6  | ±4140.7  | 1.0 | 163.65x   |
+| lazypartitionedindex | 4054683.5 | ±27394.4 | 0.7 | 1571.95x  |
 
 ### read: column-operations (n=20) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 88.4      | ±1.1    | 1.2 | (fastest) |
-| mortonlinearscan     | 102.8     | ±0.8    | 0.8 | 1.16x     |
-| lazypartitionedindex | 1320.3    | ±13.3   | 1.0 | 14.94x    |
+| rstartree ✓          | 117.6     | ±1.5    | 1.3 | (fastest) |
+| mortonlinearscan     | 131.2     | ±1.4    | 1.1 | 1.12x     |
+| lazypartitionedindex | 1648.9    | ±16.2   | 1.0 | 14.03x    |
 
 ### read: diagonal-selection (n=30) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 277.4     | ±2.0    | 0.7 | (fastest) |
-| rstartree            | 383.1     | ±4.5    | 1.2 | 1.38x     |
-| lazypartitionedindex | 2651.0    | ±28.8   | 1.1 | 9.56x     |
+| mortonlinearscan ✓   | 351.4     | ±2.7    | 0.8 | (fastest) |
+| rstartree            | 528.3     | ±4.5    | 0.9 | 1.50x     |
+| lazypartitionedindex | 3086.4    | ±40.8   | 1.3 | 8.78x     |
 
 ### read: large-grid (n=2500) + 100 queries
 
-| Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
-| -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 17345.6   | ±59.9   | 0.3 | (fastest) |
-| mortonlinearscan     | 123697.0  | ±445.4  | 0.4 | 7.13x     |
-| lazypartitionedindex | 1090307.2 | ±8512.9 | 0.8 | 62.86x    |
+| Implementation       | Mean (µs) | ±Stddev  | CV% | Relative  |
+| -------------------- | --------- | -------- | --- | --------- |
+| rstartree ✓          | 23108.5   | ±127.2   | 0.6 | (fastest) |
+| mortonlinearscan     | 152371.9  | ±4948.2  | 3.2 | 6.59x     |
+| lazypartitionedindex | 1429608.5 | ±11580.9 | 0.8 | 61.87x    |
 
 ### read: large-overlapping (n=1250) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 37916.8   | ±160.1  | 0.4 | (fastest) |
-| rstartree            | 44727.3   | ±301.3  | 0.7 | 1.18x     |
-| lazypartitionedindex | 465226.0  | ±6022.3 | 1.3 | 12.27x    |
+| mortonlinearscan ✓   | 46212.4   | ±315.8  | 0.7 | (fastest) |
+| rstartree            | 60633.2   | ±515.4  | 0.9 | 1.31x     |
+| lazypartitionedindex | 567767.0  | ±6318.4 | 1.1 | 12.29x    |
 
 ### read: large-ranges (n=500) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 10102.1   | ±135.1  | 1.3 | (fastest) |
-| mortonlinearscan     | 13148.1   | ±66.8   | 0.5 | 1.30x     |
-| lazypartitionedindex | 124089.9  | ±998.6  | 0.8 | 12.28x    |
+| rstartree ✓          | 13424.8   | ±66.0   | 0.5 | (fastest) |
+| mortonlinearscan     | 15469.4   | ±204.5  | 1.3 | 1.15x     |
+| lazypartitionedindex | 156179.0  | ±1794.4 | 1.1 | 11.63x    |
 
 ### read: large-sequential (n=2500) + 100 queries
 
-| Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
-| -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 29248.6   | ±384.5  | 1.3 | (fastest) |
-| mortonlinearscan     | 125638.8  | ±796.6  | 0.6 | 4.30x     |
-| lazypartitionedindex | 952031.7  | ±3966.7 | 0.4 | 32.55x    |
+| Implementation       | Mean (µs) | ±Stddev  | CV% | Relative  |
+| -------------------- | --------- | -------- | --- | --------- |
+| rstartree ✓          | 38687.4   | ±144.8   | 0.4 | (fastest) |
+| mortonlinearscan     | 149935.1  | ±2397.2  | 1.6 | 3.88x     |
+| lazypartitionedindex | 1210211.2 | ±11112.0 | 0.9 | 31.28x    |
 
 ### read: merge-like-blocks (n=15) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 40.8      | ±0.6    | 1.6 | (fastest) |
-| mortonlinearscan     | 73.6      | ±2.7    | 3.7 | 1.80x     |
-| lazypartitionedindex | 842.8     | ±9.9    | 1.2 | 20.67x    |
+| rstartree ✓          | 56.4      | ±0.7    | 1.2 | (fastest) |
+| mortonlinearscan     | 105.8     | ±0.8    | 0.7 | 1.87x     |
+| lazypartitionedindex | 1107.5    | ±6.1    | 0.6 | 19.64x    |
 
 ### read: row-operations (n=20) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 58.5      | ±0.6    | 1.1 | (fastest) |
-| mortonlinearscan     | 95.3      | ±0.8    | 0.9 | 1.63x     |
-| lazypartitionedindex | 788.9     | ±7.5    | 0.9 | 13.49x    |
+| rstartree ✓          | 77.4      | ±1.0    | 1.3 | (fastest) |
+| mortonlinearscan     | 121.8     | ±1.2    | 1.0 | 1.57x     |
+| lazypartitionedindex | 982.1     | ±7.2    | 0.7 | 12.69x    |
 
 ### read: single-cell-edits (n=50) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 140.3     | ±1.9    | 1.3 | (fastest) |
-| mortonlinearscan     | 255.9     | ±1.6    | 0.6 | 1.82x     |
-| lazypartitionedindex | 2251.3    | ±28.2   | 1.3 | 16.05x    |
+| rstartree ✓          | 186.3     | ±2.5    | 1.3 | (fastest) |
+| mortonlinearscan     | 324.3     | ±2.9    | 0.9 | 1.74x     |
+| lazypartitionedindex | 2598.5    | ±9.9    | 0.4 | 13.95x    |
 
 ### read: sparse-grid (n=60) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 206.2     | ±1.3    | 0.6 | (fastest) |
-| mortonlinearscan     | 327.8     | ±2.7    | 0.8 | 1.59x     |
-| lazypartitionedindex | 2896.4    | ±45.9   | 1.6 | 14.05x    |
+| rstartree ✓          | 274.0     | ±1.2    | 0.5 | (fastest) |
+| mortonlinearscan     | 416.0     | ±1.3    | 0.3 | 1.52x     |
+| lazypartitionedindex | 3449.8    | ±34.1   | 1.0 | 12.59x    |
 
 ### read: sparse-large-ranges (n=30) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 110.6     | ±0.9    | 0.8 | (fastest) |
-| mortonlinearscan     | 140.5     | ±1.1    | 0.8 | 1.27x     |
-| lazypartitionedindex | 1451.4    | ±18.7   | 1.3 | 13.12x    |
+| rstartree ✓          | 148.9     | ±1.8    | 1.2 | (fastest) |
+| mortonlinearscan     | 178.5     | ±1.5    | 0.8 | 1.20x     |
+| lazypartitionedindex | 1739.4    | ±9.3    | 0.5 | 11.68x    |
 
 ### read: sparse-overlapping (n=40) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 217.4     | ±2.1    | 1.0 | (fastest) |
-| rstartree            | 682.7     | ±10.9   | 1.6 | 3.14x     |
-| lazypartitionedindex | 2742.1    | ±32.9   | 1.2 | 12.61x    |
+| mortonlinearscan ✓   | 283.9     | ±1.6    | 0.6 | (fastest) |
+| rstartree            | 937.8     | ±11.1   | 1.2 | 3.30x     |
+| lazypartitionedindex | 3240.6    | ±21.8   | 0.7 | 11.41x    |
 
 ### read: sparse-sequential (n=50) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 244.1     | ±1.5    | 0.6 | (fastest) |
-| mortonlinearscan     | 255.6     | ±3.0    | 1.2 | 1.05x     |
-| lazypartitionedindex | 2055.3    | ±22.5   | 1.1 | 8.42x     |
+| mortonlinearscan ✓   | 323.4     | ±2.7    | 0.8 | (fastest) |
+| rstartree            | 331.3     | ±3.2    | 1.0 | 1.02x     |
+| lazypartitionedindex | 2354.9    | ±17.0   | 0.7 | 7.28x     |
 
 ### read: striping-alternating-rows (n=25) + 100 queries
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 94.3      | ±1.0    | 1.0 | (fastest) |
-| mortonlinearscan     | 118.5     | ±2.4    | 2.0 | 1.26x     |
-| lazypartitionedindex | 1394.4    | ±12.7   | 0.9 | 14.79x    |
+| rstartree ✓          | 124.0     | ±1.0    | 0.8 | (fastest) |
+| mortonlinearscan     | 148.7     | ±1.6    | 1.0 | 1.20x     |
+| lazypartitionedindex | 1686.3    | ±11.7   | 0.7 | 13.59x    |
 
 ### write: column-operations (n=20)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 14.8      | ±0.3    | 2.1 | (fastest) |
-| rstartree            | 43.8      | ±0.6    | 1.3 | 2.95x     |
-| lazypartitionedindex | 168.9     | ±3.6    | 2.1 | 11.40x    |
+| mortonlinearscan ✓   | 19.6      | ±0.1    | 0.7 | (fastest) |
+| rstartree            | 58.8      | ±2.3    | 4.0 | 3.00x     |
+| lazypartitionedindex | 206.9     | ±3.8    | 1.8 | 10.57x    |
 
 ### write: diagonal-selection (n=30)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 55.6      | ±1.1    | 1.9 | (fastest) |
-| rstartree            | 354.8     | ±2.9    | 0.8 | 6.38x     |
-| lazypartitionedindex | 463.2     | ±7.9    | 1.7 | 8.32x     |
+| mortonlinearscan ✓   | 68.0      | ±0.6    | 0.8 | (fastest) |
+| rstartree            | 490.1     | ±2.3    | 0.5 | 7.21x     |
+| lazypartitionedindex | 639.6     | ±7.9    | 1.2 | 9.41x     |
 
 ### write: large-grid (n=2500)
 
 | Implementation       | Mean (µs) | ±Stddev  | CV% | Relative  |
 | -------------------- | --------- | -------- | --- | --------- |
-| rstartree ✓          | 17089.7   | ±117.8   | 0.7 | (fastest) |
-| mortonlinearscan     | 115006.0  | ±516.1   | 0.4 | 6.73x     |
-| lazypartitionedindex | 1004173.1 | ±10867.3 | 1.1 | 58.76x    |
+| rstartree ✓          | 22593.7   | ±157.2   | 0.7 | (fastest) |
+| mortonlinearscan     | 138860.0  | ±897.1   | 0.6 | 6.15x     |
+| lazypartitionedindex | 1307448.0 | ±11731.1 | 0.9 | 57.87x    |
 
 ### write: large-overlapping (n=1250)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 33863.2   | ±1733.8 | 5.1 | (fastest) |
-| rstartree            | 44739.7   | ±326.1  | 0.7 | 1.32x     |
-| lazypartitionedindex | 398626.4  | ±3307.3 | 0.8 | 11.77x    |
+| mortonlinearscan ✓   | 40453.6   | ±979.8  | 2.4 | (fastest) |
+| rstartree            | 60237.1   | ±324.5  | 0.5 | 1.49x     |
+| lazypartitionedindex | 493407.6  | ±2728.1 | 0.6 | 12.20x    |
 
 ### write: large-ranges (n=500)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 9452.6    | ±79.3   | 0.8 | (fastest) |
-| rstartree            | 10097.4   | ±30.5   | 0.3 | 1.07x     |
-| lazypartitionedindex | 89604.5   | ±1011.9 | 1.1 | 9.48x     |
+| mortonlinearscan ✓   | 11082.1   | ±100.6  | 0.9 | (fastest) |
+| rstartree            | 13373.4   | ±81.8   | 0.6 | 1.21x     |
+| lazypartitionedindex | 113630.8  | ±811.1  | 0.7 | 10.25x    |
 
 ### write: large-sequential (n=2500)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| rstartree ✓          | 28751.4   | ±225.5  | 0.8 | (fastest) |
-| mortonlinearscan     | 115244.1  | ±664.7  | 0.6 | 4.01x     |
-| lazypartitionedindex | 877123.1  | ±9153.2 | 1.0 | 30.51x    |
+| rstartree ✓          | 38596.9   | ±81.1   | 0.2 | (fastest) |
+| mortonlinearscan     | 138251.1  | ±682.3  | 0.5 | 3.58x     |
+| lazypartitionedindex | 1112721.5 | ±9195.1 | 0.8 | 28.83x    |
 
 ### write: merge-like-blocks (n=15)
 
-| Implementation       | Mean (µs) | ±Stddev | CV%  | Relative  |
-| -------------------- | --------- | ------- | ---- | --------- |
-| mortonlinearscan ✓   | 10.0      | ±0.2    | 1.9  | (fastest) |
-| rstartree            | 22.6      | ±0.5    | 2.3  | 2.26x     |
-| lazypartitionedindex | 145.7     | ±17.2   | 11.8 | 14.54x    |
+| Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
+| -------------------- | --------- | ------- | --- | --------- |
+| mortonlinearscan ✓   | 13.8      | ±0.3    | 2.0 | (fastest) |
+| rstartree            | 30.2      | ±0.7    | 2.2 | 2.19x     |
+| lazypartitionedindex | 149.0     | ±2.9    | 1.9 | 10.78x    |
 
 ### write: row-operations (n=20)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 15.2      | ±0.2    | 1.5 | (fastest) |
-| rstartree            | 44.2      | ±0.6    | 1.3 | 2.91x     |
-| lazypartitionedindex | 171.9     | ±2.4    | 1.4 | 11.33x    |
+| mortonlinearscan ✓   | 20.0      | ±0.2    | 1.1 | (fastest) |
+| rstartree            | 58.4      | ±1.0    | 1.7 | 2.91x     |
+| lazypartitionedindex | 211.6     | ±3.5    | 1.7 | 10.56x    |
 
 ### write: single-cell-edits (n=50)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 66.1      | ±1.0    | 1.5 | (fastest) |
-| rstartree            | 125.5     | ±1.6    | 1.3 | 1.90x     |
-| lazypartitionedindex | 723.6     | ±8.9    | 1.2 | 10.95x    |
+| mortonlinearscan ✓   | 83.5      | ±0.8    | 0.9 | (fastest) |
+| rstartree            | 167.0     | ±2.4    | 1.4 | 2.00x     |
+| lazypartitionedindex | 874.9     | ±19.7   | 2.2 | 10.48x    |
 
 ### write: sparse-grid (n=60)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 91.6      | ±1.4    | 1.5 | (fastest) |
-| rstartree            | 179.9     | ±2.2    | 1.2 | 1.97x     |
-| lazypartitionedindex | 955.4     | ±14.6   | 1.5 | 10.43x    |
+| mortonlinearscan ✓   | 115.1     | ±0.7    | 0.6 | (fastest) |
+| rstartree            | 238.3     | ±1.2    | 0.5 | 2.07x     |
+| lazypartitionedindex | 1151.5    | ±19.1   | 1.7 | 10.00x    |
 
 ### write: sparse-large-ranges (n=30)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 27.1      | ±0.5    | 1.8 | (fastest) |
-| rstartree            | 87.0      | ±0.8    | 0.9 | 3.21x     |
-| lazypartitionedindex | 384.4     | ±3.6    | 0.9 | 14.18x    |
+| mortonlinearscan ✓   | 35.3      | ±0.3    | 0.8 | (fastest) |
+| rstartree            | 114.8     | ±1.2    | 1.0 | 3.25x     |
+| lazypartitionedindex | 467.0     | ±7.3    | 1.6 | 13.22x    |
 
 ### write: sparse-overlapping (n=40)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 66.1      | ±0.9    | 1.4 | (fastest) |
-| rstartree            | 666.3     | ±9.4    | 1.4 | 10.07x    |
-| lazypartitionedindex | 954.0     | ±9.7    | 1.0 | 14.42x    |
+| mortonlinearscan ✓   | 85.6      | ±0.6    | 0.7 | (fastest) |
+| rstartree            | 913.3     | ±6.1    | 0.7 | 10.67x    |
+| lazypartitionedindex | 1168.7    | ±22.6   | 1.9 | 13.65x    |
 
 ### write: sparse-sequential (n=50)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 64.4      | ±1.1    | 1.6 | (fastest) |
-| rstartree            | 225.3     | ±2.3    | 1.0 | 3.50x     |
-| lazypartitionedindex | 622.2     | ±9.2    | 1.5 | 9.65x     |
+| mortonlinearscan ✓   | 80.2      | ±0.7    | 0.8 | (fastest) |
+| rstartree            | 303.5     | ±3.4    | 1.1 | 3.78x     |
+| lazypartitionedindex | 740.0     | ±10.6   | 1.4 | 9.22x     |
 
 ### write: striping-alternating-rows (n=25)
 
 | Implementation       | Mean (µs) | ±Stddev | CV% | Relative  |
 | -------------------- | --------- | ------- | --- | --------- |
-| mortonlinearscan ✓   | 21.1      | ±0.4    | 1.9 | (fastest) |
-| rstartree            | 81.9      | ±1.1    | 1.3 | 3.87x     |
-| lazypartitionedindex | 264.5     | ±9.6    | 3.6 | 12.51x    |
+| mortonlinearscan ✓   | 27.5      | ±0.2    | 0.8 | (fastest) |
+| rstartree            | 108.8     | ±1.5    | 1.4 | 3.96x     |
+| lazypartitionedindex | 414.9     | ±4.6    | 1.1 | 15.10x    |
 
 ---
 
